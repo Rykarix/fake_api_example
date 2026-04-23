@@ -1,0 +1,146 @@
+[project]
+name = "fake-api"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Rykarix", email = "8267553+Rykarix@users.noreply.github.com" },
+]
+requires-python = ">=3.12"
+dependencies = [
+    "faker>=40.15.0",
+    "fastapi>=0.136.0",
+    "httpx>=0.28.1",
+    "pydantic>=2.13.3",
+    "pydantic-settings>=2.14.0",
+    "sqlalchemy>=2.0.49",
+    "uvicorn>=0.45.0",
+]
+
+
+[dependency-groups]
+dev = [
+    "mypy>=1.20.0",
+    "pyclean>=3.6.0",
+    "pytest>=9.0.2",
+    "pytest-asyncio>=1.3.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.15.8",
+    "rust-just>=1.48.1",
+]
+
+# ==== Scripts ====
+[project.scripts]
+fake-api = "fake_api:main"
+generate-data = "fake_api.generate:main"
+
+# ==== Build System ====
+[build-system]
+requires = ["uv_build>=0.11.6,<0.12"]
+build-backend = "uv_build"
+
+# Multiple top-level packages under `src/` (see uv build-backend docs).
+[tool.uv.build-backend]
+module-name = ["fake_api"]
+
+# ==== MyPy ====
+[tool.mypy]
+python_version = "3.12"
+files = ["src"]
+mypy_path = "src"
+explicit_package_bases = true
+plugins = ["pydantic.mypy"]
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+hide_error_codes = true
+pretty = false
+show_error_context = false
+
+
+# ==== Ruff ====
+[tool.ruff]
+exclude = [
+    ".eggs",
+    ".git",
+    ".ipynb_checkpoints",
+    ".mypy_cache",
+    ".nox",
+    ".pyenv",
+    ".pytest_cache",
+    ".pytype",
+    ".ruff_cache",
+    ".svn",
+    ".vscode",
+    "__pypackages__",
+    "_build",
+    "node_modules",
+]
+line-length = 100
+indent-width = 4
+fix = true
+include = ["*.py", "*.toml"]
+
+
+[tool.ruff.lint]
+select = ["ALL"]
+
+ignore = [
+    "D",
+    "TID",
+    "FBT",
+    "TC001",
+    "TC002",
+    "TC003",
+    "E501",   # Line too long
+    "PLR",
+    "COM812",
+    "N802",   # PyQt6: camelCase overrides (e.g. eventFilter)
+    "N815",   # Qt Designer / uic: object names are mixedCase on the widget class
+    "ERA",    # Commented out code
+    "F401",   # removes unused imports
+
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = [
+    "S101",    # assert allowed in tests
+    "ANN201",  # missing return type -> test funcs return None implicitly
+    "ANN401",  # Any type -> common in test helpers with **kwargs
+    "ARG001",  # unused function argument -> fixtures used for side-effects
+    "PLR2004", # magic value in comparison -> normal in assertions
+    "S311",    # pseudo-random generators OK in tests
+    "S105",    # hardcoded passwords -> common in auth test fixtures
+    "S106",    # hardcoded passwords in func args -> common in auth tests
+    "S107",    # hardcoded passwords in func defaults -> common in auth tests
+    "INP001",  # implicit namespace package -> tests/ often lacks __init__.py
+]
+
+unfixable = [
+    "F401",   # removes unused imports
+    "RUF100", # Bugged?
+]
+
+# ==== pytest ====
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+python_files = "test_*.py"
+python_functions = "test_*"
+addopts = ["-q", "-r fEs", "--strict-markers", "--tb=short"]
+markers = [
+    "unit: Unit tests (fast, isolated, don't require database or external services)",
+    "integration: Integration tests (require database or external services)",
+    "slow: Slow tests (marked as slow and skipped by default)",
+    "playwright: marks tests as using playwright (deselect with '-m \"not playwright\"')",
+]
+
+# asyncio_mode = "auto"
+# asyncio_default_fixture_loop_scope = "function"
+
+[tool.coverage.run]
+source = ["src"]
+omit = []
+
+[tool.coverage.report]
+exclude_lines = []
