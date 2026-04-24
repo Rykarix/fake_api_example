@@ -7,6 +7,7 @@ class EmployeeRow(BaseModel):
     model_config = ConfigDict(from_attributes=True, populate_by_name=True)
 
     id: int = Field(serialization_alias="id")
+    client_id: int = Field(serialization_alias="clientId")
     employee_id: int = Field(serialization_alias="employeeId")
     first_name: str = Field(serialization_alias="firstName")
     last_name: str = Field(serialization_alias="lastName")

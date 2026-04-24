@@ -10,6 +10,7 @@ class EmployeeRecord(Base):
     __tablename__ = "employee_records"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    client_id: Mapped[int] = mapped_column(Integer, index=True)
     employee_id: Mapped[int] = mapped_column(Integer, index=True)
     first_name: Mapped[str] = mapped_column(String)
     last_name: Mapped[str] = mapped_column(String)

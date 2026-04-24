@@ -51,6 +51,7 @@ def client(db: Session) -> TestClient:
 
 def _make_record(**overrides: Any) -> EmployeeRecord:
     defaults = {
+        "client_id": 1,
         "employee_id": 1,
         "first_name": "Jane",
         "last_name": "Doe",
@@ -74,11 +75,14 @@ def _make_record(**overrides: Any) -> EmployeeRecord:
 @pytest.fixture
 def sample_records(db: Session) -> list[EmployeeRecord]:
     records = [
-        _make_record(employee_id=1, date=datetime.date(2024, 1, 1)),
-        _make_record(employee_id=1, date=datetime.date(2024, 1, 2)),
-        _make_record(employee_id=1, date=datetime.date(2024, 6, 15)),
-        _make_record(employee_id=2, first_name="John", date=datetime.date(2024, 1, 1)),
-        _make_record(employee_id=2, first_name="John", date=datetime.date(2024, 3, 10)),
+        _make_record(client_id=1, employee_id=1, date=datetime.date(2024, 1, 1)),
+        _make_record(client_id=1, employee_id=1, date=datetime.date(2024, 1, 2)),
+        _make_record(client_id=1, employee_id=1, date=datetime.date(2024, 6, 15)),
+        _make_record(client_id=1, employee_id=2, first_name="John", date=datetime.date(2024, 1, 1)),
+        _make_record(
+            client_id=1, employee_id=2, first_name="John", date=datetime.date(2024, 3, 10)
+        ),
+        _make_record(client_id=2, employee_id=1, first_name="Alex", date=datetime.date(2024, 1, 3)),
     ]
     db.add_all(records)
     db.commit()

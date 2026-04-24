@@ -12,6 +12,7 @@ class EmployeeRepository:
 
     def get_employees(
         self,
+        client_id: int | None = None,
         start_date: datetime.date | None = None,
         end_date: datetime.date | None = None,
         page: int = 1,
@@ -19,6 +20,8 @@ class EmployeeRepository:
     ) -> tuple[list[EmployeeRecord], int]:
         query = select(EmployeeRecord)
 
+        if client_id is not None:
+            query = query.where(EmployeeRecord.client_id == client_id)
         if start_date is not None:
             query = query.where(EmployeeRecord.date >= start_date)
         if end_date is not None:
@@ -29,7 +32,11 @@ class EmployeeRepository:
         offset = (page - 1) * page_size
         rows = list(
             self.db.scalars(
-                query.order_by(EmployeeRecord.employee_id.asc(), EmployeeRecord.date.asc())
+                query.order_by(
+                    EmployeeRecord.client_id.asc(),
+                    EmployeeRecord.employee_id.asc(),
+                    EmployeeRecord.date.asc(),
+                )
                 .offset(offset)
                 .limit(page_size)
             ).all()

@@ -7,6 +7,7 @@ from fake_api.schemas.pagination import PaginatedResponse
 def test_employee_row_camel_case_aliases():
     row = EmployeeRow(
         id=1,
+        client_id=1,
         employee_id=1,
         first_name="Jane",
         last_name="Doe",
@@ -26,6 +27,7 @@ def test_employee_row_camel_case_aliases():
         years_employed=4,
     )
     dumped = row.model_dump(by_alias=True)
+    assert "clientId" in dumped
     assert "firstName" in dumped
     assert "lastName" in dumped
     assert "employeeId" in dumped
@@ -41,6 +43,7 @@ def test_employee_row_camel_case_aliases():
 def test_employee_row_age_computation():
     row = EmployeeRow(
         id=1,
+        client_id=1,
         employee_id=1,
         first_name="Jane",
         last_name="Doe",

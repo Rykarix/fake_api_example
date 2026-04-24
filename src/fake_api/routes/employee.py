@@ -16,6 +16,7 @@ router = APIRouter(tags=["employees"])
 def get_employees(
     *,
     db: Annotated[Session, Depends(get_db)],
+    client_id: Annotated[int | None, Query(alias="clientId")] = None,
     start_date: Annotated[datetime.date | None, Query(alias="startDate")] = None,
     end_date: Annotated[datetime.date | None, Query(alias="endDate")] = None,
     page: Annotated[int, Query(ge=1)] = 1,
@@ -23,6 +24,7 @@ def get_employees(
 ) -> PaginatedResponse[EmployeeRow]:
     repo = EmployeeRepository(db)
     rows, total = repo.get_employees(
+        client_id=client_id,
         start_date=start_date,
         end_date=end_date,
         page=page,
