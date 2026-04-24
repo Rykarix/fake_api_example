@@ -3,6 +3,24 @@ from fastapi.testclient import TestClient
 from fake_api.models.employee import EmployeeRecord
 
 
+def test_ping(client: TestClient):
+    resp = client.get("/ping")
+    assert resp.status_code == 200
+    assert resp.json() == {"status": "ok"}
+
+
+def test_docs_available(client: TestClient):
+    resp = client.get("/docs")
+    assert resp.status_code == 200
+    assert "text/html" in resp.headers.get("content-type", "")
+
+
+def test_redoc_available(client: TestClient):
+    resp = client.get("/redoc")
+    assert resp.status_code == 200
+    assert "text/html" in resp.headers.get("content-type", "")
+
+
 def test_get_employees_returns_200(client: TestClient, sample_records: list[EmployeeRecord]):
     resp = client.get("/employees")
     assert resp.status_code == 200

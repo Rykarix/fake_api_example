@@ -9,8 +9,18 @@ from fake_api.routes import employee_router
 
 logger = logging.getLogger(__name__)
 
-app = FastAPI(title="Fake Employee API")
+app = FastAPI(
+    title="Fake Employee API",
+    docs_url="/docs",
+    redoc_url="/redoc",
+    openapi_url="/openapi.json",
+)
 app.include_router(employee_router)
+
+
+@app.get("/ping")
+async def ping() -> dict[str, str]:
+    return {"status": "ok"}
 
 
 @app.exception_handler(SQLAlchemyError)
